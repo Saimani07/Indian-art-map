@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Art Map of India — Geographic Heritage of Indian Art</title>
+<meta name="description" content="An interactive digital atlas exploring the geographic spread, artistic traditions, and cultural significance of India's major art-history locations.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a href="#top" class="nav-brand" aria-label="Interactive Art Map of India — Home">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <circle cx="15" cy="15" r="13.5" stroke="#BE5B31" stroke-width="1.5"/>
+        <path d="M15 6 L15 24 M8 10 L22 20 M22 10 L8 20" stroke="#1E2A44" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="15" cy="15" r="2.6" fill="#A9822E"/>
+      </svg>
+      Art Map of India
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#map">Interactive Map</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#traditions">Art Traditions</a></li>
+      <li><a href="#heritage">Heritage</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main-content">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Indian Art History · Interactive Digital Humanities Project</span>
+      <h1>Interactive Art Map<br>of India</h1>
+      <p class="hero-sub">Explore the geographic spread, evolution, and cultural influence of Indian art through an interactive historical map.</p>
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-primary" id="hero-explore-btn">Explore the Map</button>
+        <a class="btn btn-outline" href="#about">About this project</a>
+      </div>
+    </div>
+    <div class="hero-map-art" aria-hidden="true">
+      <svg viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- simplified stylised outline of the Indian subcontinent -->
+        <path d="M120 20 C160 15 190 30 200 55 C230 60 255 75 260 100
+                 C275 110 285 130 280 155 C300 175 305 205 290 230
+                 C300 255 290 290 265 305 C260 330 240 350 215 360
+                 C205 385 180 400 160 395 C150 405 130 405 120 390
+                 C95 388 85 365 90 345 C70 335 62 310 70 290
+                 C50 275 48 245 65 225 C55 200 62 170 85 155
+                 C80 130 95 105 120 95 C110 70 110 40 120 20 Z"
+              fill="none" stroke="#1E2A44" stroke-width="1.6" opacity="0.5"/>
+        <!-- trade / pilgrimage route lines connecting sample heritage points -->
+        <path class="route-line" d="M150 90 L120 160 L160 230 L140 300 L190 340" />
+        <path class="route-line" d="M150 90 L210 140 L230 210 L200 280" />
+        <!-- location dots with pulse -->
+        <g>
+          <circle class="route-dot" cx="150" cy="90" r="4"/>
+          <circle class="route-pulse" cx="150" cy="90" r="3"/>
+        </g>
+        <g>
+          <circle class="route-dot" cx="120" cy="160" r="4"/>
+          <circle class="route-pulse" cx="120" cy="160" r="3" style="animation-delay:0.4s"/>
+        </g>
+        <g>
+          <circle class="route-dot" cx="210" cy="140" r="4"/>
+          <circle class="route-pulse" cx="210" cy="140" r="3" style="animation-delay:0.8s"/>
+        </g>
+        <g>
+          <circle class="route-dot" cx="160" cy="230" r="4"/>
+          <circle class="route-pulse" cx="160" cy="230" r="3" style="animation-delay:1.2s"/>
+        </g>
+        <g>
+          <circle class="route-dot" cx="230" cy="210" r="4"/>
+          <circle class="route-pulse" cx="230" cy="210" r="3" style="animation-delay:1.6s"/>
+        </g>
+        <g>
+          <circle class="route-dot" cx="140" cy="300" r="4"/>
+          <circle class="route-pulse" cx="140" cy="300" r="3" style="animation-delay:2s"/>
+        </g>
+        <g>
+          <circle class="route-dot" cx="190" cy="340" r="4"/>
+          <circle class="route-pulse" cx="190" cy="340" r="3" style="animation-delay:2.4s"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats-strip">
+      <div class="stat-item"><div class="stat-num" id="stat-locations">—</div><div class="stat-label">Mapped Heritage Locations</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat-traditions">—</div><div class="stat-label">Art Traditions Represented</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat-regions">—</div><div class="stat-label">Major Regions</div></div>
+      <div class="stat-item"><div class="stat-num">2000+</div><div class="stat-label">Years of Artistic Heritage</div></div>
+      <p class="stat-note">Location and tradition counts reflect this project's mapped dataset, not a claim of exhaustive historical coverage. The 2000+ years figure refers to the broad span from antiquity to the present reflected in the dataset.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRODUCTION ============ -->
+<section class="section-alt" id="intro">
+  <div class="container intro-grid">
+    <div>
+      <span class="eyebrow">Introduction</span>
+      <h2>Why map Indian art geographically?</h2>
+      <p>India's artistic heritage is not one tradition but many, shaped over millennia by geography, religion, trade, and royal patronage. A cave monastery on the Deccan plateau, a temple tower on the Tamil coast, and a Himalayan-facing court workshop each developed distinct visual languages, even while remaining part of a shared civilisational story.</p>
+      <p>Geography shaped access to stone, pigment, and trade goods; it determined which pilgrimage routes, ports, and capitals attracted patronage; and it placed regions in contact with different neighbours — Central Asia, Southeast Asia, the Islamic world, and maritime Europe — each leaving a visible trace on local art.</p>
+      <p>Plotting these locations on a map, rather than listing them chronologically, makes the <em>spatial</em> logic of Indian art visible: clusters of rock-cut architecture along ancient trade corridors, temple-building dynasties concentrated around their capitals, and craft traditions that persist for centuries in the same towns that first nurtured them.</p>
+    </div>
+    <ul class="intro-points">
+      <li><span class="pt-icon">🗺️</span><div><h4>Geography as a shaping force</h4><p>Rivers, coastlines, and mountain passes determined where art forms took root and how far their influence travelled.</p></div></li>
+      <li><span class="pt-icon">🕉️</span><div><h4>Religion and patronage</h4><p>Buddhist, Hindu, Jain, and Islamic patronage each produced distinct architectural and sculptural programs.</p></div></li>
+      <li><span class="pt-icon">⚓</span><div><h4>Trade and exchange</h4><p>Coastal ports and overland routes brought materials, techniques, and iconography from beyond the subcontinent.</p></div></li>
+      <li><span class="pt-icon">🧵</span><div><h4>Living craft traditions</h4><p>Many traditions mapped here, from Pattachitra to Banarasi weaving, remain active practices today, not only historical artifacts.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE MAP ============ -->
+<section id="map">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The Centerpiece</span>
+      <h2>Interactive India Art Map</h2>
+      <p>Click any marker to open a full profile of that location. Use search or the filters below to explore by region, art form, or historical period.</p>
+    </div>
+
+    <div class="map-toolbar">
+      <label for="location-search" class="visually-hidden">Search Indian art locations</label>
+      <div class="search-box">
+        <input type="search" id="location-search" placeholder="Search by location, state, art form, artist, or period…">
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="show-all-btn">Show All</button>
+        <button type="button" class="btn btn-outline btn-sm" id="discover-btn">🎲 Discover a Location</button>
+        <button type="button" class="btn btn-primary btn-sm" id="reset-map-btn">Reset Map</button>
+      </div>
+    </div>
+
+    <div class="filter-panel" id="filter-panel">
+      <div class="filter-group">
+        <h4>Region</h4>
+        <div class="chip-row" id="filter-region"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Art Type</h4>
+        <div class="chip-row" id="filter-arttype"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Historical Period</h4>
+        <div class="chip-row" id="filter-period"></div>
+      </div>
+    </div>
+
+    <div class="map-status-row">
+      <span class="location-counter" id="location-counter" aria-live="polite">Showing all locations</span>
+      <span class="current-selection" id="current-selection" aria-live="polite"></span>
+    </div>
+
+    <div class="map-shell">
+      <div id="india-map" role="application" aria-label="Interactive map of Indian art heritage locations"></div>
+      <div class="map-legend">
+        <h5>Marker Legend (primary art type)</h5>
+        <div class="legend-row"><span class="legend-dot" style="background:#1E2A44"></span>Architecture</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#A9822E"></span>Sculpture</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#BE5B31"></span>Painting</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#7A3B69"></span>Temple Art</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#3E7C59"></span>Buddhist Art</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#2E6B8A"></span>Indo-Islamic Art</div>
+      </div>
+    </div>
+
+    <div class="compare-bar" id="compare-bar" style="margin-top:22px;"></div>
+    <div id="compare-table-wrap"></div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="section-alt" id="timeline">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Historical Timeline</span>
+      <h2>Follow Indian art through time</h2>
+      <p class="timeline-hint">Select a period to highlight and focus the map on locations from that era.</p>
+    </div>
+    <div class="timeline-track" id="timeline-track" role="group" aria-label="Historical period selector"></div>
+  </div>
+</section>
+
+<!-- ============ ART TRADITION EXPLORER ============ -->
+<section id="traditions">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Explore by Tradition</span>
+      <h2>Explore Indian Art Traditions</h2>
+      <p>Each tradition below developed in a specific region and period. Use "View on Map" to jump straight to its home location.</p>
+    </div>
+    <div class="card-grid" id="tradition-grid"></div>
+  </div>
+</section>
+
+<!-- ============ GEOGRAPHICAL STORYTELLING ============ -->
+<section class="section-dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Geographical Storytelling</span>
+      <h2>How Geography Shaped Indian Art</h2>
+      <p>A simplified view of the chain of influence that connects place to artistic style.</p>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step"><span class="flow-icon">🗺️</span><h4>Geography</h4><p>Rivers, coasts, and stone deposits</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="flow-icon">🕌</span><h4>Culture &amp; Religion</h4><p>Buddhist, Hindu, Jain, Islamic centres</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="flow-icon">👑</span><h4>Patronage</h4><p>Royal courts, temples, guilds</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="flow-icon">🪨</span><h4>Materials</h4><p>Sandstone, marble, pigment, silk</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="flow-icon">🎨</span><h4>Artistic Style</h4><p>Regional visual language</p></div>
+    </div>
+    <div class="story-grid">
+      <div class="story-item"><h4>Religious centres</h4><p>Pilgrimage cities such as Puri and Varanasi sustained continuous artistic production tied to temple ritual.</p></div>
+      <div class="story-item"><h4>Royal patronage</h4><p>Capitals like Thanjavur, Hampi, and Udaipur concentrated artists and resources around the court.</p></div>
+      <div class="story-item"><h4>Trade routes</h4><p>Overland and maritime trade brought new materials and motifs to hubs like Kochi and Hyderabad.</p></div>
+      <div class="story-item"><h4>Coastal exchange</h4><p>Port cities absorbed influence from Arab, Chinese, and European traders alongside local traditions.</p></div>
+      <div class="story-item"><h4>Temple cultures</h4><p>South Indian temple towns sustained bronze-casting and stone-carving guilds for centuries.</p></div>
+      <div class="story-item"><h4>Mughal &amp; colonial influence</h4><p>Imperial and colonial patronage introduced new architectural and painting conventions in the north and east.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED HERITAGE ============ -->
+<section class="section-alt" id="heritage">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Featured Locations</span>
+      <h2>Featured Heritage Locations</h2>
+      <p>A curated starting point among the 20 mapped locations — or take the guided journey below.</p>
+    </div>
+    <div class="card-grid" id="heritage-grid"></div>
+
+    <div class="compare-bar" style="margin-top:40px;">
+      <strong style="font-size:0.9rem;">Journey Through India:</strong>
+      <button type="button" class="btn btn-primary btn-sm" id="journey-start-btn">Start Guided Journey</button>
+      <button type="button" class="btn btn-outline btn-sm" id="journey-prev-btn">◂ Previous</button>
+      <button type="button" class="btn btn-outline btn-sm" id="journey-next-btn">Next ▸</button>
+      <span id="journey-status" style="font-size:0.85rem;color:var(--charcoal-soft);"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">About the Project</span>
+      <h2>About the Project</h2>
+      <p>An academic digital-humanities exercise in mapping cultural heritage.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h4>Project Objective</h4>
+        <p>To map India's major art-historical locations geographically, so that regional patterns of artistic tradition, patronage, and influence become visible rather than described only in text.</p>
+      </div>
+      <div class="about-card">
+        <h4>Learning Outcome</h4>
+        <p>Demonstrates applied understanding of Indian art history, the geographic and cultural diversity of the subcontinent, and the use of interactive digital visualisation to communicate humanities content.</p>
+      </div>
+      <div class="about-card">
+        <h4>Technology</h4>
+        <ul><li>HTML5, CSS3, vanilla JavaScript</li><li>Leaflet.js for interactive mapping</li><li>OpenStreetMap tile data</li><li>No backend required</li></ul>
+      </div>
+      <div class="about-card">
+        <h4>Academic Context</h4>
+        <p>Prepared as a B.Tech CSE (Cyber Security) assignment.</p>
+        <div class="badge-row"><span class="badge">Course Outcome: CO1</span><span class="badge">Assignment: Interactive Art Map</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ DETAIL PANEL (side sheet / bottom sheet) ============ -->
+<div class="detail-overlay" id="detail-overlay"></div>
+<aside class="detail-panel" id="detail-panel" aria-hidden="true" aria-label="Location details"></aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Interactive Art Map of India</h4>
+        <p>An educational exploration of India's artistic heritage, built as a digital-humanities visualization project.</p>
+      </div>
+      <div>
+        <h4>Technology</h4>
+        <ul>
+          <li>HTML5 / CSS3 / JavaScript</li>
+          <li>Leaflet.js</li>
+          <li>OpenStreetMap</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Image &amp; Source Attribution</h4>
+        <ul>
+          <li>Images via Wikimedia Commons</li>
+          <li>Map data © OpenStreetMap contributors</li>
+          <li>See README.md for full details</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="current-year"></span> Interactive Art Map of India. Academic project — CO1.</span>
+      <span>Built for educational, non-commercial demonstration.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
